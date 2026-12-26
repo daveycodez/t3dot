@@ -7,7 +7,7 @@ T3Dot explores your projects and conversations, follows up on loose ends, and br
 
 ## Get started
 
-1. Clone `https://github.com/daveycodez/T3Dot` as a project in [T3 Code](https://t3.codes).
+1. Clone `https://github.com/daveycodez/t3dot` as a project in [T3 Code](https://t3.codes).
 2. Open a chat and choose **Auto** under **Permissions** in the model picker. Use it throughout.
 3. Send any message.
 
