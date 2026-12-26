@@ -23,5 +23,6 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 - T3Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it prevents scheduled runs until you unarchive it.
 - You can archive or delete the chat where you receive updates. T3Dot can open a new one when it has something to share.
 - Manage or pause schedules in **Settings → Scheduled tasks**.
+- For a blue icon, open the project's settings and select [favicon-accent.svg](favicon-accent.svg) under **Project icon → Choose file**.
 
 [Agent instructions](AGENTS.md) · [Scheduling guide](SCHEDULING.md) · [MIT License](LICENSE)
