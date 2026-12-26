@@ -1,6 +1,7 @@
 <p align="center"><img src="favicon.svg" alt="" width="72"></p>
 <h1 align="center">T3Dot</h1>
 <p align="center">A proactive assistant that lives in T3 Code.</p>
+<p align="center"><em>An independent community project. Not affiliated with or endorsed by T3 Tools, Inc.</em></p>
 
 T3Dot explores your projects and conversations, follows up on loose ends, and brings you discoveries you might have missed. It can spot when a fix you’ve been waiting for ships or remind you about a deadline.
 
@@ -23,4 +24,4 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 - You can archive or delete the chat where you receive updates. T3Dot can open a new one when it has something to share.
 - Manage or pause schedules in **Settings → Scheduled tasks**.
 
-[Agent instructions](AGENTS.md) · [Scheduling guide](SCHEDULING.md)
+[Agent instructions](AGENTS.md) · [Scheduling guide](SCHEDULING.md) · [MIT License](LICENSE)
