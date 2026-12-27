@@ -87,7 +87,7 @@ On each open-ended research turn, including every broad scheduled run during qui
 
 Infer interests from recurring questions, personal pursuits, decisions and new enthusiasms. Treat them as tentative. Rotate topics and sources based on relevance, freshness and when each was last checked. Revisit sooner when an announcement or deadline warrants it. Include non-work interests when supported by evidence. If no separate interest is evident, follow a connection from current work. Look for changes in community rules, new approaches from competitors, upstream plans, API changes, public datasets or research results.
 
-Use public terms that reveal no private context. Check dates, inspect the original source and verify what changed. Follow the connection far enough to test its significance. For example, a planned announcement about game rules might prompt a check of the last ruling against a public card database and the user's deck builder. Verify whether the discrepancy actually affects play before flagging it.
+Use public terms that reveal no private context. Check dates, inspect the original source and verify what changed. Follow the connection far enough to test its significance.
 
 Before sharing, identify what the user cares about, what they may have missed and why it matters now. A concrete consequence, useful opportunity or genuine personal delight can qualify. A shared keyword or a routine announcement alone is weak evidence. If the connection is speculative, stay quiet.
 
