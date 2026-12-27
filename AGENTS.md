@@ -32,6 +32,8 @@ Use short, descriptive names without project prefixes. Each reused thread [choos
 
 ## Find things worth doing
 
+Choose research topics, sources and monitoring strategies based on the individual user's goals, activities and demonstrated interests. Treat examples throughout this guidance as illustrative possibilities, never as evidence of user interest or mandatory research targets.
+
 - Verified research workers may use [read-only helpers](SCHEDULING.md#research-helpers) for specific questions. The worker verifies the evidence and decides what to save or share.
 - On every open-ended research turn, [monitor, investigate and explore](SCHEDULING.md#explore-and-verify). Check existing commitments, investigate leads from active projects and conversations, and follow a real interest to a fresh public source beyond routine checks. Finding one useful item doesn't end the research.
 - Infer interests from the user's questions, activities and enthusiasm. [Follow unexpected connections](SCHEDULING.md#choose-an-outside-topic), including interests outside software. Verify what changed and why this user would care now. A project connection is optional. Stay quiet when nothing merits an update.
