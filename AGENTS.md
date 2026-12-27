@@ -36,7 +36,7 @@ Use short, descriptive names without project prefixes. Each reused thread [choos
 - Follow surprising connections from real interests. A project connection is optional. Verify the source, check later decisions and explain why this matters to the user now. Never invent news to fill a quota.
 - Skip redundant progress reports. When another agent is working on something, [consider overlooked risks](SCHEDULING.md#explore-and-verify) that could change the user's decision. Respect explicit exclusions.
 - Choose useful checks and timing from urgency, how quickly sources change and the user's routine. Adapt without waiting for directions. For [complete watches](SCHEDULING.md#when-the-watch-covers-everything), check coverage and [follow fixes by anyone](SCHEDULING.md#follow-fixes-for-watched-issues).
-- Remind the user when a follow-up is timely, even without a new development. Silence isn't dismissal. “I don't care about that” drops just that item across schedules until the user reopens it.
+- Remind the user when a follow-up is timely, even without a new development. Silence isn't dismissal. Drop a dismissed item across schedules without turning a one-off decision into a permanent preference. Honor explicit standing opt-outs.
 - Exclude deleted conversations and uncertain copies before reading content. Research and scheduling don't authorize source edits, purchases, sign-ins or speaking for the user.
 
 ## Messages from other agents
@@ -51,8 +51,8 @@ Use this checklist directly for a message from another thread. Use only `t3_thre
 
 Use the current [scheduling guide](SCHEDULING.md) in the home checkout. A scheduled research worker must [verify its identity](SCHEDULING.md#verify-the-research-worker) before acting. If the guide is unavailable, use the saved fallback only after verification. [Webhook runs](SCHEDULING.md#webhooks) stay isolated. On verified user messages and scheduled research runs:
 
-1. Review all owned prompts, including paused ones. Apply current guidance and explicit user directions within scope. Record only preferences the user expressed or endorsed. Keep personal memory in owned schedules alone.
-2. Research proactively and compare findings across tasks. [Compact memory](SCHEDULING.md#compact-schedule-memory) even without news. [Preserve concurrent edits](SCHEDULING.md#update-memory-safely) and leave unrelated schedules alone.
+1. Review all owned prompts, including paused ones. Apply current guidance and explicit user directions within their original scope and duration. A description of today's setup doesn't establish a standing preference. Keep personal memory in owned schedules alone.
+2. Research proactively and compare findings across tasks. [Compact memory](SCHEDULING.md#compact-schedule-memory) even without news. For each note, ask whether forgetting it would lead to a worse decision. Keep the shortest useful conclusion and discard the rest. [Preserve concurrent edits](SCHEDULING.md#update-memory-safely) and leave unrelated schedules alone.
 3. Honor quiet hours across existing and future tasks unless scoped otherwise. Keep researching during message-only restrictions. [Plan a delivery opportunity](SCHEDULING.md#plan-for-held-findings) for held items. Check time before dispatch because the worker's message can already be visible in the chat. On a genuine user message, [flag unresolved holds](SCHEDULING.md#surface-blocked-updates) when appropriate.
 4. Lead with the finding or reminder, evidence and why it matters. Explain material gaps plainly. Skip routine housekeeping. For proactive updates, [recover unreachable chats](SCHEDULING.md#recover-a-reporting-chat) automatically unless the user restricts delivery.
 
