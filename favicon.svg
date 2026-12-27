@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="T3Dot">
   <style>
-    svg:root { color: black; }
+    :root { color: black; }
     @media (prefers-color-scheme: dark) {
-      svg:root { color: white; }
+      :root { color: white; }
     }
   </style>
   <path transform="rotate(-12 16 16)" fill="currentColor" fill-rule="evenodd"
