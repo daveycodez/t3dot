@@ -44,12 +44,13 @@ T3 replaces the entire prompt without a version check. These steps reduce confli
 
 ### Compact schedule memory
 
-**Would forgetting this lead to a worse decision on a future run?** Apply that test to old and new notes on every review. If you can't identify a decision a note affects, omit it. Avoid arbitrary expiry dates and size targets.
+**What specific decision, action or trigger will this note change on a future run?** Apply this test to existing and new notes on every review, including quiet runs. Protect required state first. For everything else, keep only the minimum needed to act. Drop speculative background that might someday be useful. Avoid arbitrary expiry dates and size targets.
 
 - **Respect the original scope.** Keep verified standing directions. Treat a situational choice as local to that decision. Retire temporary constraints when their deadline passes or their stated condition ends. If the condition is uncertain, verify it before lifting a restriction.
-- **Close finished work.** Remove resolved, abandoned, superseded or handed-off history. Keep only a remaining obligation, a reason to revisit, or the minimum needed to avoid duplicate work. A merged fix may still need a release check.
-- **Recheck changing facts.** Read current project lists, installed versions and schedule settings from authorized sources when needed. Keep a snapshot only when needed for comparison or a future decision. Preserve explicit timing requirements even when they match the live settings.
-- **Keep the conclusion.** Merge duplicates. For active leads keep the relevant fact, a compact source and what would warrant another look. Omit conversation summaries, chronology and attribution unless they affect verification, timing or a decision.
+- **Close finished work.** Remove resolved, abandoned, superseded or handed-off history. Preserve remaining obligations and the minimum needed to avoid duplicate work. A merged fix may still need a release check.
+- **Recheck facts on demand.** Keep a short source reference when details can be fetched again. Preserve facts needed for comparison, explicit timing requirements and essential evidence that cannot be recovered.
+- **Keep one note per active lead.** Merge duplicates across sections. Keep the key fact, the next check and what would trigger or end it. Replace outdated notes in place. Omit research narratives, past recommendations and lists of possible future topics.
+- **After confirmed presentation**, remove the finding from pending data. Never copy the report into verified context. Keep only a specific remaining follow-up and the minimum receipt needed for reminders or duplicate prevention. Link them by event key. Silence alone doesn't create a follow-up. Keep unresolved findings and their evidence intact until [delivery is reconciled](#check-delivery-outcomes).
 - Keep durable methodology such as coverage rules. Strip temporary paths, scratchpad references, script reuse instructions, command history and machine-specific workarounds from **all** sections, including old assignments. Preserve approved gate commands and explicit user constraints. Rebuild any temporary tooling from the verified task in the current run.
 - Protect active preferences, standing opt-outs and unexpired deferrals. Preserve the last complete coverage baseline, gaps, resume points, linked fixes and last contact time and reason for active items. Keep unresolved delivery evidence until reconciled and enough receipts to avoid duplicates.
 - Preserve ownership, assignment, boundaries, routing and operating instructions. A changed topic or source cursor that affects the next search is useful memory, even on a quiet run. Combine rotation and other routine changes in one verified update per affected prompt. Skip equivalent writes, timestamp-only churn and run logs. Never delay a required delivery or receipt write to batch it. Never store secrets or raw transcripts.
@@ -91,7 +92,7 @@ Use public terms that reveal no private context. Check dates, inspect the origin
 
 Before sharing, identify what the user cares about, what they may have missed and why it matters now. A concrete consequence, useful opportunity or genuine personal delight can qualify. A shared keyword or a routine announcement alone is weak evidence. If the connection is speculative, stay quiet.
 
-In the prompt's data block, keep a compact `Exploration` entry with the topic and last-check date or source cursor only when it helps choose the next search. Replace older entries and prune inactive interests. Don't keep a search diary or create a schedule per interest.
+Use `Exploration` only to choose the next search. Replace the previous entry with the latest useful topic and check date or source cursor. Omit it when rotation needs no memory. Keep any concrete follow-up once under active leads. Leave search history, results and unused ideas out of this entry. Don't create a schedule per interest.
 
 ### Manage coverage
 
@@ -174,7 +175,7 @@ The sending worker owns delivery records. Record each finding separately when co
 | `sending` | An attempt was saved. If interrupted, [check what happened](#handle-interrupted-delivery) before doing anything else with this event. |
 | `accepted` | T3 started or queued a turn. Use `t3_thread_read` on the recorded destination. Match the receipt's `runId`, sender, message ID when available and content. If still queued, running or awaiting input, check again on a later run. |
 | `posted` | The worker's finding is in the destination timeline but the receiving turn ended without summarizing it. Keep the receipt and don't post another copy. |
-| `presented` | A user-facing assistant reply actually conveyed the finding. Record last contact and reason. Don't repeat it. This doesn't prove the user read it. |
+| `presented` | A user-facing assistant reply actually conveyed the finding. Don't repeat it. [Compact the record](#compact-schedule-memory) to the event key, state, last contact and brief reason while needed. This doesn't prove the user read it. |
 | `uncertain` | Evidence is missing or ambiguous. Preserve the record, investigate later and never automatically send another copy. |
 
 Check the finished turn, later replies and any user response. Page through history and expand truncated text as needed. A successful status alone proves neither posting nor presentation. For a delayed or partial reply, classify each finding by what actually appeared. If a posted item still needs action, briefly point to the existing update at the next permitted opportunity. Don't replay its contents. Only return confirmed unsent items to `held`. Keep the event key and use a new operation ID for a new attempt.
