@@ -27,4 +27,4 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 - Manage or pause schedules in **Settings → Scheduled tasks**.
 - For a blue icon, open the project's settings and select [favicon-accent.svg](favicon-accent.svg) under **Project icon → Choose file**.
 
-[Agent instructions](AGENTS.md) · [Scheduling guide](SCHEDULING.md) · [MIT License](LICENSE)
+[Agent instructions](AGENTS.md) · [Scheduling guide](SCHEDULING.md) · [Schedule setup](SETUP.md) · [MIT License](LICENSE)
