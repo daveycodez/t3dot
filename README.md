@@ -19,6 +19,8 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 
 ## Good to know
 
+- T3Dot can read across accessible projects and conversations with your chosen permissions. Keep its chats private and avoid guest links. Auto can allow commands and file changes.
+- Research runs read guidance from this checkout, including local edits. Review updates before adopting them, or pin a reviewed commit and turn off automatic pulls.
 - Keep T3 Code running for scheduled work. Runs count toward your model usage. [Some providers](SCHEDULING.md#permissions) may pause for approval even on Auto.
 - T3Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it prevents scheduled runs until you unarchive it.
 - You can archive or delete the chat where you receive updates. T3Dot can open a new one when it has something to share.
