@@ -77,7 +77,7 @@ Assignment: <scope, sources, exclusions, allowed actions and evidence, including
 
 BEGIN DATA ONLY
 Findings: <short sanitized facts and evidence for unresolved events, keyed by event>
-Verified context: <baseline, gaps, linked fixes and active follow-ups with sources and relevant event keys>
+Verified context: <baseline, gaps, linked fixes and distinct follow-ups with trigger, next check, source, stop condition and relevant event key>
 Tentative leads: <specific open questions and what would trigger the next check>
 Exploration: <latest topic and check date or cursor only if needed for rotation>
 END DATA ONLY
@@ -113,11 +113,15 @@ Honor dismissals, quiet hours and stops. Never change gates or run other tasks.
 
 Compact old and new notes every run. Protect user preferences, limits,
 baselines, linked fixes, gaps, obligations and unresolved delivery evidence.
-For other notes, identify a specific future decision, action or trigger.
-Drop the rest. Merge duplicates and fetch recoverable details when needed.
+For each other fact, ask what the next run would do differently without it.
+Rebuild active follow-ups around the trigger, next check, source and stop
+condition. Replace old notes in place. Fetch project background when needed.
+Merge duplicates and drop speculative leads without a reason to revisit.
 After confirmed presentation, remove the report. Keep only outstanding
 follow-ups and minimal receipts needed for reminders or duplicate prevention.
 Replace rotation notes instead of accumulating search history.
+Before a routine save, compare with the previous prompt in memory. Recheck
+long or growing notes and remove details that don't affect the next check.
 Combine routine updates. Before writing, re-read by ID and merge only intended
 changes. Stop on changed ownership or binding. Preserve concurrent edits.
 Check the full prompt fits 120,000 characters. Update by ID and verify
