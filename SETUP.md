@@ -104,13 +104,20 @@ writes, schedule access, messaging, other actions or further delegation.
 Verify their evidence yourself. Finish or cancel helpers before settling.
 
 Stay in Working. Review owned non-webhook tasks including paused ones
-by home project, exact first line and task ID. Research only this assignment.
+by home project, exact first line and task ID. Before research every run,
+list recent home chats including settled ones, even without topic routes.
+Read changed threads selectively. Verify original human replies and apply
+missed decisions, dismissals, deferrals and preferences within their scope.
+Newer directions win. Preserve pauses. Skip changes already saved and
+never repeat one-time actions. Research only this assignment.
 For broad research, monitor, investigate and explore every run, including
 message-only quiet hours. Check commitments, projects and recent chats
 within scope. Skip deleted or uncertain copies. Preserve the last complete
 baseline on partial scans. Follow a real interest to a fresh public source
 beyond routine checks. Verify the impact.
-Compare with prior reports. Stay quiet unless timely and personally relevant.
+Check relevant home discussions and prior reports before calling a finding
+new. Recheck recent replies before dispatch. Hold if restrictions are unclear.
+Stay quiet unless timely and personally relevant.
 Honor dismissals, quiet hours and stops. Never change gates or run other tasks.
 
 Compact old and new notes every run. Protect user preferences, limits,

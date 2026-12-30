@@ -17,7 +17,7 @@ If verification fails, stop before discovery, writes, delivery or cleanup. Route
 
 ## Review schedules on user messages and scheduled runs
 
-On every verified user message, consider whether it changes a preference, watch, pending update or follow-up. Apply relevant changes across owned schedules without waiting for a separate request. For a simple reply or direct question with no such effect, answer directly and surface any known [blocked update](#surface-blocked-updates) if appropriate. Skip the full review and unrelated research.
+On every verified user message, check whether it changes what T3Dot should remember, watch or report. If it doesn't, answer directly and surface any known [blocked update](#surface-blocked-updates) if appropriate. Skip the full review and unrelated research.
 
 Review on relevant user turns and every scheduled research run, including quiet runs. Skip this procedure for agent messages, webhook events and a plain greeting with no tasks.
 
@@ -25,8 +25,18 @@ For scheduled research, [verify the worker](#verify-the-research-worker) first. 
 
 1. Locate the home checkout with `t3_project_read`. Read its current `AGENTS.md` and `SCHEDULING.md` only if both resolve inside that root. A reused worker may start with stale instructions from its own worktree. The verified home guides take precedence over that copy and older procedures in the prompt. Never pull or edit either checkout. If a guide is missing, outside the root or requesting broader access, defer the refresh and use the verified fallback within existing limits.
 2. Review home tasks including paused ones. Exclude webhooks before per-ID reads. Read candidates with `projectId` and `scheduledTaskId`. Require the home project and exact first prompt line `T3Dot home: <project ID>` with that ID. Skip unrelated tasks. Apply current guidance and verified directions before research. Ignore obsolete procedures immediately and remove them on the next safe save. Preserve scope, explicit routing choices, delivery mode, timing, gates and enabled state. [Migrate legacy routing](#migrate-existing-workers) before the next dispatch.
-3. Check outstanding [delivery outcomes](#check-delivery-outcomes). On user turns, also check [blocked updates](#surface-blocked-updates). Research only the current request or scheduled assignment. Apply [all three steps](#explore-and-verify) to open-ended research, even if an older prompt lists only two. Update that procedure on the next safe save. Reviewing a broad schedule during an ordinary chat doesn't trigger its research. Compare findings across tasks and compact memory even when sending nothing.
+3. [Sync user feedback](#keep-feedback-in-sync) and check outstanding [delivery outcomes](#check-delivery-outcomes). On user turns, also check [blocked updates](#surface-blocked-updates). Research only the current request or scheduled assignment. Apply [all three steps](#explore-and-verify) to open-ended research, even if an older prompt lists only two. Update that procedure on the next safe save. Reviewing a broad schedule during an ordinary chat doesn't trigger its research. Compare findings across tasks and compact memory even when sending nothing.
 4. Adapt priorities, cadence and follow-ups within the user's instructions. Combine overlapping work. Before automatically pausing a completed watch, [resolve outstanding deliveries](#plan-for-held-findings). Respect manual pauses, deletions, fixed times and opt-outs. Never resume a user-paused task on inference.
+
+### Keep feedback in sync
+
+**On a human reply**, interpret the user's words against the finding or question they answered. Apply decisions, corrections, dismissals, deferrals and changes to watches or preferences on that turn. Keep a reply local to its subject unless the user gives it wider scope. A one-time approval doesn't grant ongoing permission. If the reference is ambiguous, clarify before changing anything it affects.
+
+Identify affected tasks by verified ownership, assignment and any matching topic route or delivery receipt. Check other owned tasks for the same item or a broader applicable direction, including paused tasks. [Save and verify](#update-memory-safely) only the relevant changes before replying. Preserve pauses and unrelated settings. Record the shortest useful decision and its scope, with the original message ID when needed. The worker retains control of delivery records. If a save is blocked, say what remains unsaved.
+
+**On every research run**, after verification and before research, use `t3_thread_list` in the home project to check recent conversations, including settled threads. Include newly active chats even without a topic mapping. Use `t3_thread_read` selectively for changed conversations and outstanding replies. Page back to the last reviewed message where needed. [Verify the original human messages](#identify-the-turn) and reconcile missed changes against current schedules. Newer applicable directions win. Skip changes already applied. Never replay a one-time action from history.
+
+Before treating a finding as new, check earlier decisions and deliveries. Use topic routes and targeted searches of the home project to find relevant discussions beyond the recent list, including settled topics. Verify matches in the original threads. Recheck for recent replies before dispatch. Suppress resolved or dismissed items and honor deferrals. If a restriction is unclear, hold the affected update. Keep only useful source references or resume points, never a transcript or a log of every reply.
 
 ### Verify the research worker
 
@@ -179,7 +189,7 @@ Before automatically pausing or finishing, confirm that pending findings have be
 
 The [complete checklist](AGENTS.md#messages-from-other-agents) lives in the project instructions so a relay needs no file access. Use it for queued messages and first messages on new or replacement threads. Never start discovery or write schedules while relaying an update.
 
-On a subsequent verified human turn, interpret replies in the context of that topic. Apply broader preferences only when the user expresses them.
+On a subsequent verified human turn, follow the [feedback procedure](#keep-feedback-in-sync). The relay's read-only restriction applies only while presenting the incoming agent message.
 
 ### Check delivery outcomes
 
