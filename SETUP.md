@@ -125,7 +125,12 @@ baselines, linked fixes, gaps, obligations and unresolved delivery evidence.
 For each other fact, ask what the next run would do differently without it.
 Use this single-line JSON string format for each follow-up in the data block.
 "What to check | When to check | Where to verify | When to stop"
-Replace old notes in place. Fetch project background when needed.
+Aim for 200 characters per follow-up or tentative lead across the entire
+encoded line. Keep the first field to one short question or observable
+change. Rewrite longer entries in place, even below the section budget.
+Fetch background when needed. Keep extra length for essential details.
+Never split a note just to fit. Exempt coverage baselines, linked-fix
+lists, user directions and unresolved delivery evidence from this target.
 Merge duplicates and drop speculative leads without a reason to revisit.
 After confirmed presentation, remove the report. Keep only outstanding
 follow-ups and minimal receipts needed for reminders or duplicate prevention.

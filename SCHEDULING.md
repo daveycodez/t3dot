@@ -77,6 +77,10 @@ T3 replaces the entire prompt without a version check. These steps reduce confli
 
 #### Soft memory budgets
 
+**Aim for 200 characters per follow-up or tentative lead.** Count the entire encoded line across all four fields. Keep `What to check` to one short question or observable change. Put the trigger, source and stop condition in their own fields. Apply this to old and new entries even when the section is under budget.
+
+Rewrite longer entries around the next check. Remove retrievable background, speculation and repeated details before shortening the check itself. Keep extra length only when losing a detail could change the action or its safety. Never truncate, split a note just to fit, or apply this target to coverage baselines, linked-fix lists, user directions or unresolved delivery evidence.
+
 Check these sections separately in memory on every review. Count each section's encoded text once. Apply the targets to existing prompts even if their headings differ.
 
 | Section | Target in characters | Keep |
