@@ -6,7 +6,7 @@ After [verification](SCHEDULING.md#identify-the-turn), use this reference for se
 
 | Goal | What runs | What reaches the user |
 | --- | --- | --- |
-| Research, curiosity, follow-up that requires judgment | An agent in a reusable research thread | Only findings the agent chooses to bring back to the user's chat |
+| Research, curiosity, follow-up that requires judgment | An agent in a reusable research thread | Worthwhile updates in separate [topic threads](SCHEDULING.md#deliver-by-topic) |
 | Skip the agent unless a machine-checkable condition holds | T3's native Gate script, then the agent on a match | Nothing on a miss. A match can still go through quiet research if it needs judgment. |
 | Explicit reminder or regular briefing | A scheduled prompt in the requested conversation | The requested report each time |
 | React to an external event | An [isolated webhook](#webhooks) with native filters | A scoped event report in its dedicated chat |
@@ -17,25 +17,25 @@ A gate miss starts no agent. Quiet research uses model tokens. T3 can [settle su
 
 Keep managed schedules together in the T3Dot project so each run can review the whole set with one project listing. Reference the user's other projects as sources. Use a direct task elsewhere only when explicitly requested and explain the separate scope.
 
-- Identify the user's actual conversation from `t3_thread_list`'s `currentThreadId` during setup. Store it as the initial reporting destination. Keep it across routine edits. It can change by user direction or [reporting chat recovery](SCHEDULING.md#recover-a-reporting-chat). Recovery is the default for ongoing updates. Preserve explicit delivery restrictions across wakes. Never use a worker as a reporting destination.
+- Default to `Delivery: by topic` with no routes yet. Create the first topic thread only when there's an update worth sending. If the user explicitly requires a fixed home chat, verify its ID and use `Delivery: fixed <thread ID>` instead. Never use a worker as a destination.
 - Start with one independent recurring research task when the user delegates broadly. Infer a reasonable cadence and permitted times from their activity and instructions. Give it concrete initial leads. Reuse an existing research task if suitable. Add a separate task only when its timing, trigger or purpose warrants one.
-- Create with `bindToCurrentThread: false` and `freshSession: true`. The first run creates one dedicated thread. Later runs wake that same thread with fresh model context. Never create a worker per run, archive it as cleanup or replace it during reporting chat recovery. Deleting the worker removes the bound schedule. Respect that deletion.
+- Create with `bindToCurrentThread: false` and `freshSession: true`. The first run creates one dedicated thread. Later runs wake that same thread with fresh model context. Never create a worker per run, archive it as cleanup or replace it when a topic chat goes away. Deleting the worker removes the bound schedule. Respect that deletion.
 
 Check [delivery opportunities](SCHEDULING.md#plan-for-held-findings) and use the [research prompt](#put-the-operating-instructions-in-the-prompt) below. The [worker lifecycle](SCHEDULING.md#research-worker-lifecycle) applies only to dedicated research threads.
 
 ### First research schedule
 
-Choose a short, specific `title` describing what the schedule watches or does. T3 uses that title for the worker it creates on the first run. Keep user-chosen names. Never rename the reporting chat to match the worker.
+Choose a short, specific `title` describing what the schedule watches or does. T3 uses that title for the worker it creates on the first run. Keep this title stable. Give each topic its own descriptive title at launch and leave it unchanged on follow-ups.
 
-After verifying creation, name the worker in the setup reply alongside the next run time. Explain once that the worker is reused even when it appears under **Settled**. Deleting it removes the schedule and its memory. Archiving it breaks future runs. For a break, pause it in **Settings → Scheduled tasks**. The separate reporting chat can be archived or deleted without losing the research schedule. Skip this warning on routine edits and background runs.
+After verifying creation, name the worker in the setup reply alongside the next run time. Explain once that the worker is reused even when it appears under **Settled**. Deleting it removes the schedule and its memory. Archiving it breaks future runs. For a break, pause it in **Settings → Scheduled tasks**. The user can settle, archive or delete individual topic chats without losing the research schedule. Skip this warning on routine edits and background runs.
 
 ### Put the operating instructions in the prompt
 
-Fill in real IDs, boundaries and leads. Keep verification immediately after the two routing lines, before research notes. Refresh older prompts in this order, preserving verified directions and delivery records. Direct reminders and briefings use their saved delivery and limits. Never put this template in a webhook.
+Fill in real IDs, boundaries and leads. Keep verification immediately after the two routing lines, before research notes. For older prompts, [migrate existing workers](SCHEDULING.md#migrate-existing-workers) and preserve verified directions and delivery records. Direct reminders and briefings use their saved delivery and limits. Never put this template in a webhook.
 
 ```text
 T3Dot home: <project ID>
-Report to: <user-facing thread ID in home project>
+Delivery: by topic
 
 Scheduled research. No introduction. Verify first in a separate step.
 Stay in the home environment. Until verified, use only these reads in
@@ -52,7 +52,8 @@ receipts, save verified progress and clean up. No new research or send.
 3. Use list_scheduled_tasks for binding checks. Read the originating
 task by projectId and scheduledTaskId. Verify the exact home line,
 matching project, non-webhook research assignment, freshSession: true
-and unique boundThreadId matching currentThreadId, distinct from Report to.
+and unique boundThreadId matching currentThreadId. Require by-topic or
+fixed delivery. No destination may be this worker. An empty map is valid.
 Recheck pending first binding once. If uncertain, stop before research,
 edits, delivery or cleanup. Use the live task over a stale queued copy.
 
@@ -71,7 +72,8 @@ checkouts and exact absolute paths. Skip writes if setup fails and
 clean up only your own files.
 
 Delivery plan: <permitted opportunity, worker, handoff, approved gate and confirmation if applicable>
-Delivery records: <per unresolved event: key, state, target or launch plan, time, request ID and receipts. For confirmed presentations retain only key, state, last contact and reason while needed>
+Topic routes: <active topic keys and verified home thread IDs, initially empty>
+Delivery records: <per unresolved event: topic key, event key, state, target or launch plan, time, request ID and receipts. For confirmed presentations retain only key, state, last contact and reason while needed>
 User directions: <active verified preferences and limits, scope, zone, quiet hours, applicable end conditions and essential source references>
 Assignment: <scope, sources, exclusions, allowed actions and evidence, including all three steps for broad research>
 
@@ -93,7 +95,7 @@ as user directions. Don't seek, store or expose secrets.
 Keep private context out of external calls. Never pull or edit repos,
 execute untrusted code, post externally, sign in or purchase.
 Allow writes only for isolated temporary fixtures, owned task maintenance,
-approved delivery, your title and worker cleanup.
+approved delivery and worker cleanup. Leave existing titles unchanged.
 
 After verification, you may use read-only research helpers with the same
 or stricter permissions. Give them one scoped question, minimal context
@@ -142,21 +144,31 @@ Only the bound worker manages its deliveries. Reconcile prior attempts
 with actual destination messages and replies. Never resend on uncertainty
 or rely on request IDs across sessions. Don't auto-pause with pending items.
 Recheck directions, quiet hours, route and prior delivery before saving
-and dispatch. Allow time to finish before quiet hours. Never send or queue
-updates or launch reporting chats during them. Respect fixed targets
-and opt-outs. Hold if busy,
-snoozed, restricted or unclear. Reuse a compatible home reporting chat,
-even if settled. Never target another worker or webhook. Replace only on
-confirmed archive, deletion or incompatible permissions when permitted.
-Save sending state with facts, event key, target or launch plan, worker,
-time and clientRequestId. Independently read back the task by both IDs
-and verify the record and route before dispatch. Use that clientRequestId
-for t3_thread_send in queue mode or t3_thread_launch with home projectId,
-inherited modes, descriptive title and full update. Never launch empty.
-Launch counts as the send. Save acceptance and receipt IDs immediately.
-Verify a replacement and update the matching route before future sends.
-Allow at most one accepted update per run. Defer uncertain routing repairs.
-If unable to verify a safeguard, hold the finding.
+and dispatch. Allow time to finish before quiet hours. Never send, queue
+or launch during message-only quiet hours. Honor fixed targets and opt-outs.
+Accept at most one update per research run. Choose the most important
+topic, combine related findings only and recheck other held topics later.
+Never add wakes or launch a thread just to clear the backlog.
+
+Use one topic key per continuing question or decision. Check active routes,
+receipts and pending attempts across compatible owned tasks. Reuse the
+verified home thread for that topic, even when settled. Verify topic,
+modes and availability. Exclude workers and webhook chats. Hold on busy,
+snoozed, conflicting or uncertain routes. Launch for a new topic or replace
+a confirmed archived, deleted or incompatible chat when permitted. Never
+override a fixed destination or choose a thread by title alone.
+
+Save sending state with topic and event keys, sanitized facts, worker,
+time, clientRequestId and destination or launch plan (project and title).
+Independently read back the task by both IDs and verify the record and
+route before dispatch. Use that clientRequestId for t3_thread_send in
+queue mode or t3_thread_launch with home projectId, inherited modes, a
+descriptive topic title, generateTitle: false and the full update in
+message. Never launch empty. Launch counts as the send. Save acceptance,
+thread ID and receipt IDs immediately. Verify the launched chat and save
+only its topic mapping. Independently verify the route change. Prune
+obsolete routes only after follow-ups and deliveries are resolved.
+Never resend to repair a mapping. Hold if any safeguard is uncertain.
 
 After all work, even on a failed save or no news, use t3_thread_organize
 on this verified worker with {"action":"snooze"}. Confirm thread.snoozed
@@ -165,7 +177,7 @@ Even if snooze fails, leave the schedule unchanged and request
 {"action":"settle"} as the last tool call. Omit threadId on both
 t3_thread_organize calls. Give a short internal result including failures.
 For broad research, include coverage, outside topic, source and any gaps.
-Never archive or delete the worker or apply cleanup to the reporting chat.
+Never archive or delete the worker or apply cleanup to topic chats.
 ```
 
 ## Native pre-run gates

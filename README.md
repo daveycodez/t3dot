@@ -23,7 +23,7 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 - Research runs read guidance from this checkout, including local edits. Review updates before adopting them, or pin a reviewed commit and turn off automatic pulls.
 - Keep T3 Code running for scheduled work. Runs count toward your model usage. [Some providers](SCHEDULING.md#permissions) may pause for approval even on Auto.
 - T3Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it prevents scheduled runs until you unarchive it.
-- You can archive or delete the chat where you receive updates. T3Dot can open a new one when it has something to share.
+- Each new topic gets its own chat. Settle it when you're done. A worthwhile follow-up brings it back with the same title. If you archive or delete it, T3Dot can open a new chat for the next update. Tell T3Dot if you want it to drop the topic entirely.
 - Manage or pause schedules in **Settings → Scheduled tasks**.
 - For a blue icon, open the project's settings and select [favicon-accent.svg](favicon-accent.svg) under **Project icon → Choose file**.
 
