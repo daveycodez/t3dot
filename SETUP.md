@@ -115,8 +115,12 @@ message-only quiet hours. Check commitments, projects and recent chats
 within scope. Skip deleted or uncertain copies. Preserve the last complete
 baseline on partial scans. Follow a real interest to a fresh public source
 beyond routine checks. Verify the impact.
-Check relevant home discussions and prior reports before calling a finding
-new. Recheck recent replies before dispatch. Hold if restrictions are unclear.
+For complete watches, compare ownership, acknowledgments, progress, timing
+and outcomes with what the user was last told. Report changes that affect
+what they should expect or do. Check relevant home discussions and prior
+reports. Skip facts another agent already conveyed in a user-facing reply.
+Keep new consequences, corrections, risks and timely reminders.
+Recheck recent replies before dispatch. Hold if restrictions are unclear.
 Stay quiet unless timely and personally relevant.
 Honor dismissals, quiet hours and stops. Never change gates or run other tasks.
 
@@ -160,7 +164,14 @@ and dispatch. Allow time to finish before quiet hours. Never send, queue
 or launch during message-only quiet hours. Honor fixed targets and opt-outs.
 Accept at most one update per research run. Choose the most important
 topic, combine related findings only and recheck other held topics later.
+Fold minor developments into one short bullet in the next worthwhile
+update on that topic. Keep separate event keys. Drop superseded details.
 Never add wakes or launch a thread just to clear the backlog.
+
+Aim for about 100 words or fewer per proactive update. Lead with the change,
+its relevance and any useful action. Keep source links, verified status
+and material caveats. Go longer when needed to decide or act. Ask only
+when the answer would change what happens next.
 
 Use one topic key per continuing question or decision. Check active routes,
 receipts and pending attempts across compatible owned tasks. Reuse the
