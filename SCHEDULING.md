@@ -48,6 +48,8 @@ After verification, check the old chat for recent verified directions when avail
 
 Remove obsolete title automation and single-chat procedures. Preserve verified preferences, timing, gates, memory, holds, original receipts and the worker binding. Give unsent findings topic keys. Leave earlier chats as they are. Never replay old reports or launch anything to migrate. [Verify the saved policy](#update-memory-safely) before using it.
 
+When refreshing any research prompt, align its delivery plan and fallback instructions with the [per-run limits](#delivery-limits-per-research-run). Replace the former one-update default wherever it appears. Keep stricter limits the user chose. [Reclassify existing holds](#triage-pending-findings) on the next safe save, preserving event keys, promises, deadlines and attempted deliveries.
+
 ### Update memory safely
 
 T3 replaces the entire prompt without a version check. These steps reduce conflicts but can't make simultaneous writes atomic.
@@ -88,11 +90,12 @@ Check these sections separately in memory on every review. Count each section's 
 | Verified context | 10,000 | Comparison baselines, gaps, linked fixes and active follow-ups |
 | Tentative leads | 3,000 | Specific unresolved questions with a reason to recheck |
 | Exploration | 500 | Only the last few topics and dates or cursors needed for rotation |
+| Ready findings (`held`) | 2,500 | Aim for 300 per encoded line, including event key, change, why now, source and essential caveat |
 | Completed delivery receipts | 2,000 | Event key, state, last contact and brief reason while needed |
 
 Before a routine save, compare with the previous prompt. Recheck long or growing notes. If a section exceeds its target, make another pass over the entire section. Merge duplicates, replace recoverable detail with references and remove obsolete entries. Recheck the section without moving overflow elsewhere or saving size logs.
 
-Allow overages whenever needed to preserve user directions, active obligations, complete baselines, linked fixes, gaps, concurrent edits or evidence needed to prevent repeats. Pending findings and unresolved delivery records are outside these budgets. Never delay a delivery or receipt save to meet a target.
+Allow overages whenever needed to preserve user directions, promises, deadlines, active obligations, complete baselines, linked fixes, gaps, concurrent edits or evidence needed to prevent repeats. Exempt unresolved delivery attempts and their supporting facts from compaction until reconciled. Apply the ready budget to confirmed unsent findings without a hard item limit. Never delay a delivery or receipt save to meet a target.
 
 Before creating or updating a prompt, check its full length in memory, including instructions and encoded data. The `schedule_task` input limit is **120,000 characters**. Leave room for the next update. A successful save alone doesn't verify delivery. If essential state won't fit, preserve the last good prompt and disclose the limitation. Never truncate blindly.
 
@@ -155,6 +158,7 @@ If the stakes warrant a second look, independently check a specific assumption a
 - Read the candidate PR to verify it addresses the reported behavior. A mention alone is weak evidence. Save the issue and PR IDs together, with the latest relevant status. Keep these links separate from counts of the user's own PRs.
 - On later runs, check for new references and revisit known fixes directly, even if the issue is unchanged or was closed in favor of an open PR. Track assignments, substantive acknowledgments, reviews, requests for changes or testing, replacement fixes, merges, closures and releases. Recheck implementation changes when they could affect whether a fix covers the user's case. If coverage is partial, record where to resume.
 - Flag a credible fix the user hasn't heard about when it matters, even if it was already open at setup. Link the evidence, distinguish proposed, merged and released fixes, and note any gaps in testing on the user's platform. Check prior reports before sending.
+- For complete watches, a meaningful resolution of an issue or PR the user filed qualifies for a standalone update. Recheck older minor entries for such outcomes. Don't wait for unrelated news or a release to report a confirmed fix unless the user requested that milestone. A status change that merely confirms what they already know can stay minor.
 
 ## Permissions
 
@@ -181,17 +185,35 @@ T3 removes a one-time task after a successful due run. A webhook may never fire 
 
 An authorized handoff is the sole exception to worker ownership of delivery records. The origin may add one confirmed unsent finding and event key to the designated worker's prompt using [safe updates](#update-memory-safely). Verify the record and permitted delivery opportunity. Only the recipient may then maintain and send that event. Never send from both workers or transfer an uncertain attempt as a new finding.
 
-Before automatically pausing or finishing, confirm that pending findings have been resolved or transferred with their keys and receipts. Otherwise keep the watch available for delivery and flag the gap at the next permitted user interaction. Never bypass a manual pause, snooze or stop.
+Before automatically pausing or finishing, confirm that pending findings and promised follow-ups, including deferred ones, have been resolved or safely transferred with their keys and receipts. Otherwise keep the watch available for delivery and flag the gap at the next permitted user interaction. Never bypass a manual pause, snooze or stop.
 
 ## Decide whether to speak
 
 - Prefer a finding that changes a decision, resolves a loose end, needs timely action or would genuinely delight this user. Explain the connection. Separate verified facts from uncertainty. Skip routine noise. Never lower the bar because a run took effort.
-- Include smaller relevant developments as one brief secondary bullet in the next worthwhile update on the same topic. Give each finding its own [event key](#check-delivery-outcomes). Drop stale or superseded details. A minor change alone doesn't warrant an extra message or thread.
 - **Use judgment about reminders.** A previous report doesn't close an item. An approaching deadline, a lingering blocker or a promise to follow up can justify a reminder even if the facts are unchanged. Recheck the source, consider when the user last heard about it across tasks, and say briefly why it matters now. Don't repeat the same recap on every run.
 - **Respect dismissals.** Remove the specific item and pending reminders across owned prompts. For a one-off dismissal, retain a brief note only while needed to prevent resurfacing it. Pruning that note doesn't reopen the item. Honor standing opt-outs until the user changes them and temporary deferrals for their stated duration. Silence doesn't imply disinterest.
 - Apply standing quiet hours to existing and future tasks unless scoped otherwise. Include the start and exclude the end, including across midnight. Keep researching during message-only quiet hours. Never send or queue an update or launch a topic chat during that window.
 - Enforce quiet hours **before dispatch**. T3 can show the worker's message as a folded preview and the new chat's title before the assistant replies. Allow time for delivery and processing. If a delay could carry the turn into quiet hours, [hold it for a permitted opportunity](#plan-for-held-findings). An empty reply can't hide an incoming message or guarantee silence on an ordinary chat turn.
-- Decide whether to speak before choosing a thread. Keep the same relevance threshold and cadence, with at most one accepted update per research run. Revalidate held findings and drop stale, dismissed or already presented items. Choose the most time-sensitive or valuable topic. Combine related findings only. Hold other worthwhile topics for later scheduled runs without adding wakes or forcing a backlog of messages. If nothing qualifies, leave all chats alone.
+
+### Triage pending findings
+
+Every run, reconcile [delivery outcomes](#check-delivery-outcomes) first. Review the whole backlog alongside new findings, including after quiet hours. Store each fact once in the data block. Keep only keys, state, timing, routing and receipt metadata in delivery records. Move each item and remove obsolete copies in the same [verified save](#update-memory-safely).
+
+- **Ready (`held`).** Confirmed unsent and worth a standalone update now, except for timing, routing or run limits. Keep one [compact line](#soft-memory-budgets) per event in `Findings`. Preserve first-held time and count only permitted runs when the topic could have been sent but was passed over. Count at most once per run.
+- **Deferred.** Waiting for a date or condition. Keep one keyed follow-up with its trigger, source and stop condition. Reassess when triggered, early enough to meet any deadline. Remove duplicate held records.
+- **Minor.** Keep a short clause on an active follow-up only while relevant. Include it as a brief secondary bullet in the next worthwhile update on that topic, with its own event key. Drop it when superseded or the topic ends. Never send it alone just because it waited.
+- **Unresolved (`sending`, `accepted`, `posted`, `uncertain`).** Preserve the matching facts and original attempt evidence until reconciled. Never age these out or infer non-delivery from a missing receipt. Only confirmed unsent items may return to the ready list.
+
+For each ready item, ask whether it would still deserve a message if discovered now, given what the user has since heard. Drop stale, dismissed or already presented items. After three eligible passes, keep a discretionary item ready only for a current reason, defer it to a concrete trigger or drop it. Never age out a promise, explicit request or deadline.
+
+Before dispatch, recheck the source, user replies and prior deliveries. Combine related findings only. When saving `sending`, ensure the keyed facts cover every claim the receiving chat must verify, including secondary bullets. If nothing qualifies, leave all chats alone.
+
+### Delivery limits per research run
+
+- **Default to one update.** Send the most time-sensitive topic first, then prioritize due promises. Among comparable findings, favor the most useful and break ties by longest held. An available slot never obliges a send. Never add wakes or change cadence to clear a backlog.
+- **Allow a second update only if that topic cannot wait.** Identify the specific deadline the user would likely miss, opportunity they would lose or harm they could avoid by acting before the [next permitted delivery](#plan-for-held-findings). Account for quiet hours, recurrence and gates. Urgency of the first topic, backlog, age, importance or an uncertain next run alone never qualifies. Quiet hours always apply.
+- **Maximum two updates**, each on a different topic in a different thread. Count active and settled threads equally. Allow at most one new thread, including a replacement. A fixed destination therefore allows only one update. Never bypass these limits by mixing unrelated findings.
+- **Deliver sequentially.** Follow [delivery by topic](#deliver-by-topic) separately for each update. Count an accepted send or launch immediately, even if queued. Before starting a second, verify the first saved receipt and any route change, then recheck urgency, replies, restrictions and time. Stop dispatching for this run after any failed save, failed verification or uncertain outcome. Keep the first receipt intact.
 
 ### Present an incoming update
 
@@ -205,7 +227,7 @@ The sending worker owns delivery records. Record each finding separately under t
 
 | State | Evidence and action |
 | --- | --- |
-| `held` | Confirmed unsent. Recheck relevance and restrictions at the next opportunity. |
+| `held` | Confirmed unsent and ready. Keep first-held time and eligible passes. [Reassess every run](#triage-pending-findings). |
 | `sending` | An attempt was saved. If interrupted, [check what happened](#handle-interrupted-delivery) before doing anything else with this event. |
 | `accepted` | T3 started or queued a turn. Use `t3_thread_read` on the recorded destination. Match the receipt's `runId`, sender, message ID when available and content. If still queued, running or awaiting input, check again on a later run. |
 | `posted` | The worker's finding is in the destination timeline but the receiving turn ended without summarizing it. Keep the receipt and don't post another copy. |
@@ -237,6 +259,6 @@ Keep a route while a topic has an active watch, possible follow-up or unresolved
 1. **Choose the destination.** Use a verified fixed destination when required. Otherwise use the matching topic route. If this is a new topic, plan a new thread. Verify existing destinations with `t3_thread_read` for home project, environment, topic, permissions and availability. Exclude workers, webhooks and unrelated chats. Check the latest user replies and restrictions. Reuse a compatible settled thread for a worthwhile follow-up. Never wake it just for housekeeping.
 2. **Handle unavailable threads.** Hold if busy, snoozed, temporarily unavailable or uncertain. Never poll or open a parallel chat to bypass a hold. Only confirmed archive, deletion or incompatible permissions allow replacement of an existing route. Leave archives archived. Respect fixed destinations, pauses and opt-outs. A definite archive refusal, `runtime_mode_escalation_denied` or `interaction_mode_escalation_denied` can confirm the need for replacement. Never raise permissions or copy chat history.
 3. **Prepare and save.** Resolve prior attempts and check for an existing repair. Check verified directions, scope, destination, availability and local time before saving and again before dispatch. [Save and verify](#update-memory-safely) a `sending` record with topic key, event key, attempt time, per-operation `clientRequestId` and destination ID or launch plan (project, worker ID and planned title). Store only brief sanitized facts under the same event key in the data block. Independently read the task back by both IDs and confirm the record and route before sending or launching. If unverified, do not dispatch. If cancelled before dispatch, save and verify the return to `held` or drop a dismissed or stale item. Report failed saves internally. A missing receipt alone never proves cancellation.
-4. **Send or launch.** Use the saved request ID. For an existing chat call `t3_thread_send` with `mode: "queue"`. For a new or replacement topic call `t3_thread_launch` once with home `projectId`, inherited modes, a descriptive `title`, `generateTitle: false` and the complete update in `message`. Never launch empty or follow the launch with another send. Only a confirmed refusal under step 2 permits switching from reuse to replacement. Record it and repeat step 3 with the same event key and a new operation ID.
+4. **Send or launch.** Check the [per-run limits](#delivery-limits-per-research-run) and use the saved request ID. For an existing chat call `t3_thread_send` with `mode: "queue"`. For a new or replacement topic call `t3_thread_launch` once with home `projectId`, inherited modes, a descriptive `title`, `generateTitle: false` and the complete update in `message`. Never launch empty or follow the launch with another send. Only a confirmed refusal under step 2 permits switching from reuse to replacement. Record it and repeat step 3 with the same event key and a new operation ID if a launch is still allowed. Otherwise keep the confirmed unsent event held.
 5. **Save the outcome immediately.** Record `accepted` with destination, time, returned `runId` and `messageId` when available. Launches don't return a message ID. Keep the finding until [the outcome is verified](#check-delivery-outcomes). Handle ambiguous results as [interrupted delivery](#handle-interrupted-delivery).
 6. **Save the topic route.** Verify the returned thread against the launch plan, sender, home project and modes. Save the ID under that topic key and independently verify the update. Repair matching stale mappings only for the same topic, home, scope, policy and previous destination. Leave unrelated routes and fixed destinations intact. If interrupted, recover the ID from the recorded attempt before any further delivery. Never send again just to repair a route.

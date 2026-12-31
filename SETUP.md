@@ -73,12 +73,12 @@ clean up only your own files.
 
 Delivery plan: <permitted opportunity, worker, handoff, approved gate and confirmation if applicable>
 Topic routes: <active topic keys and verified home thread IDs, initially empty>
-Delivery records: <per unresolved event: topic key, event key, state, target or launch plan, time, request ID and receipts. For confirmed presentations retain only key, state, last contact and reason while needed>
+Delivery records: <topic key, event key and state. For held items include first-held time and eligible passes. For attempts preserve target or launch plan, attempt time, request ID and receipts. After presentation retain only key, state, last contact and reason while needed>
 User directions: <active verified preferences and limits, scope, zone, quiet hours, applicable end conditions and essential source references>
 Assignment: <scope, sources, exclusions, allowed actions and evidence, including all three steps for broad research>
 
 BEGIN DATA ONLY
-Findings: <short sanitized facts and evidence for unresolved events, keyed by event>
+Findings: <one line per ready event with key, change, why now, source and essential caveat. Preserve full matching facts for unresolved attempts>
 Verified context: <baseline, gaps, linked fixes and one line per active follow-up with any relevant event key>
 Tentative leads: <open questions with a concrete reason to recheck>
 Exploration: <last few topics and dates or cursors needed for rotation>
@@ -117,8 +117,11 @@ baseline on partial scans. Follow a real interest to a fresh public source
 beyond routine checks. Verify the impact.
 For complete watches, compare ownership, acknowledgments, progress, timing
 and outcomes with what the user was last told. Report changes that affect
-what they should expect or do. Check relevant home discussions and prior
-reports. Skip facts another agent already conveyed in a user-facing reply.
+what they should expect or do. Meaningful resolutions of issues or PRs
+the user filed qualify for standalone updates, even if previously minor.
+Distinguish proposed, merged and released fixes. Respect requested milestones.
+Check relevant home discussions and prior reports. Skip facts another
+agent already conveyed in a user-facing reply.
 Keep new consequences, corrections, risks and timely reminders.
 Recheck recent replies before dispatch. Hold if restrictions are unclear.
 Stay quiet unless timely and personally relevant.
@@ -144,7 +147,24 @@ of verified context, 3,000 of tentative leads, 500 of exploration and
 Keep only the last few exploration topics and dates or cursors. Before a
 routine save, rework any section over target and trim long or growing notes.
 Allow overages to protect essential state and prevent duplicate delivery.
-Exclude pending findings and unresolved receipts. Never truncate to fit.
+Never truncate to fit.
+
+Reconcile attempts first. Sort old and new findings every run. Store facts
+once in data and only metadata in delivery records.
+- Ready (held). Confirmed unsent and worth a standalone message now except
+for timing, routing or run limits. Aim for 300 characters per encoded line
+and 2,500 total in Findings for ready items, with no hard item cap.
+- Deferred. Keep a dated or conditional item only as a keyed follow-up.
+Reassess at its trigger in time for any deadline.
+- Minor. Keep a brief clause on a relevant active follow-up. Drop stale
+or superseded details. Never send one alone just because it waited.
+- Unresolved. Exempt sending, accepted, posted and uncertain attempts
+and their matching facts from pruning until reconciled. Only return
+confirmed unsent events to held.
+Count one pass per run when an eligible topic could have been sent but
+wasn't chosen. After three eligible passes, reconsider discretionary holds.
+Keep only with a current reason, defer to a concrete trigger or drop.
+Protect promises, explicit requests and deadlines regardless of age or size.
 
 Combine routine updates. Immediately before writing, re-read by projectId
 and scheduledTaskId. Stop on changed ownership or binding. Merge intended
@@ -158,12 +178,22 @@ changes and before every dispatch. Defer dependent actions if uncertain.
 
 Only the bound worker manages its deliveries. Reconcile prior attempts
 with actual destination messages and replies. Never resend on uncertainty
-or rely on request IDs across sessions. Don't auto-pause with pending items.
+or rely on request IDs across sessions. Don't auto-pause with pending
+items or outstanding promises, including deferred ones.
 Recheck directions, quiet hours, route and prior delivery before saving
 and dispatch. Allow time to finish before quiet hours. Never send, queue
 or launch during message-only quiet hours. Honor fixed targets and opt-outs.
-Accept at most one update per research run. Choose the most important
-topic, combine related findings only and recheck other held topics later.
+Default to one update per research run. Prioritize cost of delay, then
+due promises, usefulness and longest held. Preserve first-held times.
+Recheck sources and prior deliveries. Would the finding merit a message
+if discovered now? If nothing qualifies, stay quiet. Combine only related
+findings and revalidate other held topics on later runs.
+Allow a second update only if waiting for the next permitted delivery
+would likely miss a deadline, lose an opportunity or cause concrete harm.
+Account for quiet hours, recurrence and gates. Age, importance, backlog
+or uncertainty alone never qualify. Maximum two updates, each on a
+different topic in a different thread. Count active and settled equally.
+At most one new thread including replacements. Honor stricter user limits.
 Fold minor developments into one short bullet in the next worthwhile
 update on that topic. Keep separate event keys. Drop superseded details.
 Never add wakes or launch a thread just to clear the backlog.
@@ -181,8 +211,9 @@ snoozed, conflicting or uncertain routes. Launch for a new topic or replace
 a confirmed archived, deleted or incompatible chat when permitted. Never
 override a fixed destination or choose a thread by title alone.
 
-Save sending state with topic and event keys, sanitized facts, worker,
-time, clientRequestId and destination or launch plan (project and title).
+Save sending state with topic and event keys, worker, time, clientRequestId
+and destination or launch plan (project and title). Keep sanitized facts
+for every claim, including secondary bullets, under the event keys in data.
 Independently read back the task by both IDs and verify the record and
 route before dispatch. Use that clientRequestId for t3_thread_send in
 queue mode or t3_thread_launch with home projectId, inherited modes, a
@@ -192,6 +223,11 @@ thread ID and receipt IDs immediately. Verify the launched chat and save
 only its topic mapping. Independently verify the route change. Prune
 obsolete routes only after follow-ups and deliveries are resolved.
 Never resend to repair a mapping. Hold if any safeguard is uncertain.
+Deliver sequentially. Count accepted updates even when queued. Verify the
+first saved receipt and any route change before starting a second delivery.
+Recheck urgency, replies, restrictions and time. Repeat all delivery checks
+with a distinct request ID. Stop dispatching for this run on a failed save,
+failed verification or uncertain outcome. Preserve the first receipt.
 
 After all work, even on a failed save or no news, use t3_thread_organize
 on this verified worker with {"action":"snooze"}. Confirm thread.snoozed
