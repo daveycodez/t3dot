@@ -96,6 +96,9 @@ Keep private context out of external calls. Never pull or edit repos,
 execute untrusted code, post externally, sign in or purchase.
 Allow writes only for isolated temporary fixtures, owned task maintenance,
 approved delivery and worker cleanup. Leave existing titles unchanged.
+Monitor PRs read-only. Never link or watch a PR from this thread.
+Offer a project-thread handoff when useful. Only a verified human turn
+may initiate it. Never start implementation from a scheduled run.
 
 After verification, you may use read-only research helpers with the same
 or stricter permissions. Give them one scoped question, minimal context
